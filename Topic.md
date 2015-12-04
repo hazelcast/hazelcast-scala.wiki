@@ -12,7 +12,7 @@ reg.cancel()
 The `onMessage` method returns a `ListenerRegistration` object, which has a single method, `cancel()`. 
 
 ## Reliable topic
-A reliable topic uses a `RingBuffer` internally to ensure more reliable operation, and allows to ask for previously published messages, provided they are not expired.
+A reliable topic uses a `RingBuffer` internally to ensure more reliable operation, and allows subscribers to ask for previously published messages, so long as they are not expired.
 ```scala
 val rTopic = hz.getReliableTopic[String]("reliableTopic")
 
