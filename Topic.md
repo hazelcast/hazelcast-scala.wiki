@@ -1,0 +1,29 @@
+`ITopic` is a very simple interface for Pub/Sub multicast pattern.
+
+## Topic
+To listen to a topic, register a callback function by calling `onMessage`:
+```scala
+val topic = hz.getTopic[String]("topic")
+val reg = topic.onMessage { message =>
+  println(s"Received: $message")
+}
+reg.cancel()
+```
+The `onMessage` method returns a `ListenerRegistration` object, which has a single method, `cancel()`. 
+
+## Reliable topic
+A reliable topic uses a `RingBuffer` internally to ensure more reliable operation, and allows to ask for previously published messages, provided they are not expired.
+```scala
+val rTopic = hz.getReliableTopic[String]("reliableTopic")
+
+// Subscribe with replay from sequence 5:
+val reg1 = rTopic.onMessage(startFrom = 5) {
+  case (seq, message) => println(s"Received $seq: $message")
+}
+
+// Or simply subscribe to new only:
+val reg2 = rTopic.onMessage() {
+  case (seq, message) => println(s"Received $seq: $message")
+}
+```
+Any exception thrown inside the callback function is considered terminal and will cancel the registration. Employ a `try`/`catch` pattern to exempt as needed.
