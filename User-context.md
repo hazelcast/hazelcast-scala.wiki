@@ -9,7 +9,7 @@ object LegacyDB extends UserContext.Key[DataSource]
 val dataSource: DataSource = _ // <- Real data source goes here
 conf.userCtx(LegacyDB) = dataSource
 ```
-When submitting a task to an `IExecutorService`, the data source can be retrieved like this:
+When [[submitting a task | Executor service]] to an `IExecutorService`, the data source can be retrieved like this:
 ```scala
 val exec: IExecutorService = _
 exec.submitInstanceAware(ToKeyOwner("hello")) { hz =>
