@@ -1,4 +1,3 @@
-# Configuration
 The Scala API for Hazelcast adds just a few implicit methods to the `Config` and `ClientConfig` classes.
 
 ## Properties
