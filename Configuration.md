@@ -2,7 +2,7 @@ The Scala API for Hazelcast adds just a few implicit methods to the `Config` and
 
 ## Properties
 
-Most of the System properties have been made into type-safe method calls, which use `scala.concurrent.duration.Duration` for time related properties and `com.hazelcast.memory.MemorySize` for memory related properties. The latter also has an implicit DSL for `Int`, so it can be written inline.
+Most of the System properties have been made into type-safe method calls, which use `scala.concurrent.duration.Duration` for time related properties and `com.hazelcast.memory.MemorySize` for memory related properties. The latter also has an implicit conversion for `Int`, so it can be written inline.
 
 E.g. to set the `hazelcast.socket.receive.buffer.size` property, you don't need to know the expected unit (kilobytes), but can instead set it explicitly, like this:
 ```scala
