@@ -25,6 +25,7 @@ hz.transaction(OnePhase) { ctx =>
 hz.transaction(TwoPhase(durability = 2)) { ctx =>
   // transactional...
 }
+import scala.concurrent.duration._
 // One-phase with non-default timeout:
 hz.transaction(OnePhase, timeout = 5.seconds) { ctx =>
   // transactional...
