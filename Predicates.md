@@ -11,7 +11,7 @@ Similarly, the `PredicateBuilder`/`EntryObject` can be used like this:
 ```scala
 val result = imap.values(where("active") === true && (where("age") > 20 || where("salary") < 60000))
 ```
-To access the basic values (primitives, `String`, etc.), use `.key` or `.value`:
+To query the basic types directly (primitives, `String`, etc.), use `.key` or `.value`:
 ```scala
 val imap: IMap[Int, Long] = ???
 val keysLessThan10 = imap.values(where.key < 10)
