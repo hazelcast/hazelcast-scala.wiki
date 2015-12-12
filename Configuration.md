@@ -15,7 +15,7 @@ conf.setPartitionMigrationTimeout(5.minutes)
 
 ## Instance
 
-Once the configuration is complete, call either `newInstance()` or `getInstance()` for named instances:
+Once the configuration is complete, call `newInstance()`, or `getInstance()` for named instances:
 ```scala
 val hz = conf.newInstance()
 ```
