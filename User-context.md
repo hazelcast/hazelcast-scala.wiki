@@ -6,13 +6,13 @@ This example defines a typed key for a legacy JDBC DataSource:
 ```scala
 object LegacyDB extends UserContext.Key[DataSource]
 
-val dataSource: DataSource = _ // <- Real data source goes here
-conf.userCtx(LegacyDB) = dataSource
+val dataSource: DataSource = ??? // <- Real data source goes here
+conf.userCtx(LegacyDB) = dataSource // Assigns the data source to LegacyDB key
 ```
 When [[submitting a task | Executor service]] to an `IExecutorService`, the data source can be retrieved like this:
 ```scala
 val exec: IExecutorService = _
 exec.submitInstanceAware(ToKeyOwner("hello")) { hz =>
-  val dataSource = hz.userCtx(LegacyDB)
+  val dataSource = hz.userCtx(LegacyDB) // Retrieves local data source using LegacyDB key
 }
 ```
