@@ -4,10 +4,10 @@
 To listen to a topic, register a callback function by calling `onMessage`:
 ```scala
 val topic = hz.getTopic[String]("topic")
-val reg = topic.onMessage { message =>
+val registration = topic.onMessage { message =>
   println(s"Received: $message")
 }
-reg.cancel()
+registration.cancel()
 ```
 The `onMessage` method returns a `ListenerRegistration` object, which has a single method, `cancel()`. 
 
