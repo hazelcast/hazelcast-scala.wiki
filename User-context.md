@@ -12,7 +12,7 @@ conf.userCtx(LegacyDB) = dataSource // Assigns the data source to LegacyDB key
 When [[submitting a task | Executor service]] to an `IExecutorService`, the data source can be retrieved like this:
 ```scala
 val exec: IExecutorService = ???
-exec.submitInstanceAware(ToKeyOwner("hello")) { hz =>
+exec.submitInstanceAware(ToOne) { hz =>
   val dataSource = hz.userCtx(LegacyDB) // Retrieves local data source using LegacyDB key
 }
 ```
