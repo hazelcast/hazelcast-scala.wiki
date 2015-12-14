@@ -15,5 +15,5 @@ To query the basic types directly (primitives, `String`, etc.), use `.key` or `.
 ```scala
 val imap: IMap[Int, Long] = ???
 val keysLessThan10 = imap.values(where.key < 10)
-val valuesGreaterThan200 = imap.values(where.value > 200)
+val valuesGreaterThan200 = imap.values(where.value > 200L)
 ```
