@@ -9,7 +9,7 @@ val result = imap.values(where"active AND ( age > 20 OR salary < 60000 )")
 ## PredicateBuilder
 Similarly, the `PredicateBuilder`/`EntryObject` can be used like this:
 ```scala
-val result = imap.values(where("active") === true && (where("age") > 20 || where("salary") < 60000))
+val result = imap.values((where("active") = true) && (where("age") > 20 || where("salary") < 60000))
 ```
 To query the basic types directly (primitives, `String`, etc.), use `.key` or `.value`:
 ```scala
