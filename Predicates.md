@@ -5,6 +5,7 @@ Hazelcast has a SQL-like predicate (`SqlPredicate`) for writing WHERE-like filte
 ```scala
 val result = imap.values(where"active AND ( age > 20 OR salary < 60000 )")
 ```
+If the statement doesn't parse, the compiler will complain instead of seeing a runtime exception.
 
 ## PredicateBuilder
 Similarly, the `PredicateBuilder`/`EntryObject` can be used like this:
