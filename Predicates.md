@@ -7,7 +7,7 @@ val result = imap.values(where"active AND ( age > 20 OR salary < 60000 )")
 ```
 If the statement doesn't parse, the compiler will complain instead of seeing a runtime exception.
 
-## PredicateBuilder
+## Criteria API
 Similarly, the `PredicateBuilder`/`EntryObject` can be used like this:
 ```scala
 val result = imap.values((where("active") = true) && (where("age") > 20 || where("salary") < 60000))
