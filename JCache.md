@@ -6,7 +6,7 @@ val hz: HazelcastInstance: ???
 val cache = hz.getCache[Int, String]("MyJCache")
 ```
 
-JCache adds support for strong type-safety by checking types at runtime. This is enabled by default when using the `getCache` method. It can be explicitly disabled, if not required:
+JCache adds support for strong type-safety by checking types at runtime. This is enabled by default when using the `getCache` method. If not required, it can be explicitly disabled:
 ```scala
 val cache = hz.getCache[Int, String]("MyJCache", typesafe = false)
 ```
