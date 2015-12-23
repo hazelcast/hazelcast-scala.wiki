@@ -7,12 +7,12 @@ This example defines a typed key for a legacy JDBC DataSource:
 object LegacyDB extends UserContext.Key[DataSource]
 
 val dataSource: DataSource = ??? // <- Real data source goes here
-conf.userCtx(LegacyDB) = dataSource // Assigns the data source to LegacyDB key
+conf.userCtx(LegacyDB) = dataSource // Type-safe assignment of data source to key
 ```
 When [[submitting a task | Executor service]] to an `IExecutorService`, the data source can be retrieved like this:
 ```scala
 val exec: IExecutorService = ???
 exec.submitInstanceAware(ToOne) { hz =>
-  val dataSource = hz.userCtx(LegacyDB) // Retrieves local data source using LegacyDB key
+  val dataSource: DataSource = hz.userCtx(LegacyDB) // Type-safe retrieval of instance-local DataSource
 }
 ```
