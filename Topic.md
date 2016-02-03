@@ -4,7 +4,7 @@
 To listen to a topic, register a callback function by calling `onMessage`:
 ```scala
 val topic = hz.getTopic[String]("topic")
-val registration = topic.onMessage { message =>
+val registration = topic.onMessage() { message =>
   println(s"Received: $message")
 }
 registration.cancel()
@@ -17,17 +17,17 @@ A reliable topic uses a `RingBuffer` internally to ensure more reliable operatio
 val rTopic = hz.getReliableTopic[String]("reliableTopic")
 
 // Subscribe with replay from sequence 5:
-val registration = rTopic.onMessage(startFrom = 5) {
+val registration = rTopic.onSeqMessage(startFrom = 5) {
   case (seq, message) => println(s"Received $seq: $message")
 }
 
 // Or simply subscribe to new only, with sequence number:
-val registration = rTopic.onMessage() {
+val registration = rTopic.onSeqMessage() {
   case (seq, message) => println(s"Received $seq: $message")
 }
 
 // Or without sequence number, like regular topic:
-val registration = rTopic.onMessage { message =>
+val registration = rTopic.onMessage() { message =>
   println(s"Received: $message")
 }
 ```
