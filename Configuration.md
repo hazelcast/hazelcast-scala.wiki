@@ -23,3 +23,28 @@ Or for `ClientConfig`:
 ```scala
 val client = conf.newClient()
 ```
+
+## Event listeners
+
+Listening to events can be done either ad hoc (un/subscribe on demand) or at configuration time, which is for the lifetime of all instances created with that configuration.
+E.g. to print a message for all `IMap`s created:
+```scala
+conf.onDistributedObjectEvent() {
+  case DistributedObjectCreated(name, imap: IMap[_, _]) => println(s"IMap created: $name")
+}
+```
+Or listen for all distributed objects (IMap/Multimap/IQueue, etc) named "foobar":
+```scala
+conf.onDistributedObjectEvent() {
+  case DistributedObjectCreated("foobar", distObj) => println(s"Another 'foobar' created: ${distObj.getServiceName}")
+}
+```
+Listen to all clients connecting and disconnecting to cluster:
+```scala
+conf.onClient() {
+  case ClientConnected(client) =>
+    println(s"Connected: ${client.getSocketAddress}")
+  case ClientDisconnected(client) =>
+    println(s"Disconnected: ${client.getSocketAddress}")
+}
+```
