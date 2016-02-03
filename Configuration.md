@@ -30,13 +30,15 @@ Listening to events can be done either ad hoc (un/subscribe on demand) or at con
 E.g. to print a message for all `IMap`s created:
 ```scala
 conf.onDistributedObjectEvent() {
-  case DistributedObjectCreated(name, imap: IMap[_, _]) => println(s"IMap created: $name")
+  case DistributedObjectCreated(name, imap: IMap[_, _]) => 
+    println(s"IMap created: $name")
 }
 ```
 Or listen for all distributed objects (IMap/Multimap/IQueue, etc) named "foobar":
 ```scala
 conf.onDistributedObjectEvent() {
-  case DistributedObjectCreated("foobar", distObj) => println(s"Another 'foobar' created: ${distObj.getServiceName}")
+  case DistributedObjectCreated("foobar", distObj) => 
+    println(s"Another 'foobar' created: ${distObj.getServiceName}")
 }
 ```
 Listen to all clients connecting and disconnecting to cluster:
