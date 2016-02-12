@@ -8,7 +8,7 @@ To enable this, all cluster members (and any clients) must register the remote s
 serialization.RemoteExecutionSerializers.register(conf.getSerializationConfig)
 ```
 
-Then it's simply a matter of invoking the REPL with `-Yrepl-outdir` and also making sure the same directory is on the classpath, something like this:
+Then it's simply a matter of invoking the REPL with `-Yrepl-outdir` and making sure the directory is on the classpath, something like this:
 ```bash
 OUTDIR=$TEMP/hazelcast-scala_repl-classes/$(date +"%s")
 mkdir -p $OUTDIR
