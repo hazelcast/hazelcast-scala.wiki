@@ -35,6 +35,8 @@ hz.transaction(OnePhase, timeout = 5.seconds) { ctx =>
 ## XA transactions
 XA transactions require an external `TransactionManager`, e.g. Atomikos, and can include multiple `XAResource`s:
 ```scala
+import com.hazelcast.Scala.xa._
+
 val txnMgr: TransactionManager = ???
 val dbConnection: XAResource = ???
 hz.transaction(txnMgr, dbConnection) { ctx =>
