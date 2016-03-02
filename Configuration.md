@@ -22,7 +22,7 @@ val hz = conf.newInstance()
 Or for `ClientConfig`:
 ```scala
 import com.hazelcast.Scala.client._
-val client = conf.newClient()
+val hz = conf.newClient()
 ```
 
 ## Event listeners
