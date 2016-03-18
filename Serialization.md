@@ -1,7 +1,7 @@
 ## Built-in
 The Scala API provides a set of default serializers for common data types. To enable, register them to the configuration:
 ```scala
-serialization.DefaultSerializers.register(conf.getSerializationConfig)
+serialization.Defaults.register(conf.getSerializationConfig)
 ```
 ## Custom
 The Hazelcast Java API provides two type-class interfaces for serialization, `ByteArraySerializer` and `StreamSerializer`. Both extend a common `Serializer` interface that requires a unique `getTypeId()`.
