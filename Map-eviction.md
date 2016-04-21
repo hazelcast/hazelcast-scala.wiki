@@ -53,7 +53,7 @@ conf.getMapConfig("myMap")
   .setEvictionPolicy(EvictionPolicy.LRU)
   .setEvictionPercentage(25)
 ```
-_NOTICE: When using heap usage as eviction trigger, remember that multiple maps are additive. So two maps using 500MB will be allowed to use 1GB combined. Same for percentage based triggering. Two maps configured for 80% heap, will be allowed to use 160% of available heap, potentially leading to OOME._
+_NOTICE: When using heap usage as eviction trigger, remember that multiple maps are additive. So two maps using 500MB will be allowed to use 1GB combined. Same for percentage based triggering. Two maps configured for 80% heap, will be allowed to use 160% of available heap, eventually leading to OOME._
 
 ### By free memory
 To avoid the additive behavior of heap usage per map, instead eviction can be based on JVM free memory. Unlike heap usage, any in-memory format will work, `BINARY` and `OBJECT`.
