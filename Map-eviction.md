@@ -30,7 +30,7 @@ conf.getMapConfig("myMap")
 Note that the entry count limits for both `PerNode` and `PerPartition` are not exact, but approximate.
 
 ### By memory usage
-Note that, when using memory based eviction, only in-memory format `BINARY` is supported (default).
+When using memory based eviction, only in-memory format `BINARY` is supported (default).
 
 #### By map heap usage (absolute)
 This configuration will ensure that the configured map will only use, at most, 500MB of heap memory, and when reached, will evict 25% of entries using LRU eviction policy:
