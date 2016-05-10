@@ -1,6 +1,6 @@
 Hazelcast provides distributed compute through the `IExecutorService`.
 
-The Scala API extends the functionality with just two methods, `submit` and `submitInstanceAware`, the latter provides access to the local `HazelcastInstance`, and both return Scala `Future`s per member.
+The Scala API provides two overloaded methods, `submit`, one for running on a single member, which returns a `Future[T]`, and one for running on multiple members, returning `Map[Member, Future[T]]`. Both provide access to the local Hazelcast instance.
 
 A task submission is implemented as a lambda and can be submitted either to a single member or to multiple members, e.g. this will submit the `2 + 2` computation to a single arbitrary member of the cluster:
 ```scala
@@ -23,5 +23,18 @@ result.onComplete {
   case Failure(e) => e.printStackTrace()
 }
 ```
+
+The following member selectors are available:
+#### One member
+* `exec.submit(ToOne)`, submits to an arbitrary member
+* `exec.submit(ToLocal)`, submits to the member calling `submit`. NOTE: This is a no-op when called from a client
+* `exec.submit(ToOneWhere(_.isLiteMember))`, submits to one member that matches the function, in this example a lite member.
+* `exec.submit(ToMember(member))`, submits to specific member.
+* `exec.submit(ToKeyOwner(key))`, submits to member that owns the key, as determined by the deterministic hashing.
+
+#### Multiple members
+* `exec.submit(ToAll)`, submits to all members of the cluster.
+* `exec.submit(ToMembers(member1, member2, etc))`, submits to specific members.
+* `exec.submit(ToMembersWhere(_.isLiteMember))`, submits to all members that match the function, in this example all lite members.
 
 See the page on [[User context]] for access to local member objects.
