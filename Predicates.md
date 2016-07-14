@@ -18,3 +18,13 @@ val imap: IMap[Int, Long] = ???
 val keysLessThan10 = imap.values(where.key < 10)
 val valuesGreaterThan200 = imap.values(where.value > 200L)
 ```
+
+## Partial results
+If queries are too big, the results can be sorted and limited to avoid excessive network traffic.
+
+E.g. using the same map as above, we'd like to get the smallest 10 values greater than 200, and the overall 10 largest values:
+```scala
+val imap: IMap[Int, Long] = ???
+val top10SmallestValuesGreaterThan200 = imap.values(0 to 9, where.value > 200L)(sortBy = _.value)
+val top10LargestValues = imap.values(0 to 9)(sortBy = _.value, reverse = true)
+```
