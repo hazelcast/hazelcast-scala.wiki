@@ -12,7 +12,7 @@ conf.userCtx(LegacyDB) = dataSource // Type-safe assignment of data source to ke
 When [[submitting a task | Executor service]] to an `IExecutorService`, the data source can be retrieved like this:
 ```scala
 val exec: IExecutorService = ???
-exec.submitInstanceAware(ToOne) { hz =>
+exec.submit(ToOne) { hz =>
   val dataSource: DataSource = hz.userCtx(LegacyDB) // Type-safe retrieval of instance-local DataSource
 }
 ```
