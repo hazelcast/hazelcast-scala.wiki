@@ -37,4 +37,4 @@ The following member selectors are available:
 * `exec.submit(ToMembers(member1, member2, etc))`, submits to specific members.
 * `exec.submit(ToMembersWhere(_.isLiteMember))`, submits to all members that match the function, in this example all lite members.
 
-See the page on [[User context]] for access to local member objects.
+See the page on [[User context]] for access to local non-Hazelcast resources.
