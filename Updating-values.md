@@ -11,7 +11,7 @@ def updateNumber(key: String, delta: Int): Option[Int] = {
 }
 ```
 
-This obviously isn't thread-safe, so we could fix that by using the `java.util.concurrent.ConcurrentMap` methods:
+This obviously isn't thread-safe, so we could fix that by using the `java.util.concurrent.ConcurrentMap` methods and a CAS loop (recursive):
 
 ```scala
 def updateNumber(key: String, delta: Int): Option[Int] = {
