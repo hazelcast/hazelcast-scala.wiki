@@ -9,22 +9,20 @@ Eviction by entry count works for both in-memory formats `BINARY` and `OBJECT`.
 Note that, when using entry count eviction, there's no guarantee that an exceptional large value can't still lead to an OOME. Size is not considered, only number of entries. If the values are of similar size, this works well. If not, consider using memory based eviction.
 
 #### Per node
-This configuration will ensure a maximum of 10,000 entries per Hazelcast node, and when reached, will evict 25% of entries using LRU eviction policy:
+This configuration will ensure a maximum of 10,000 entries per Hazelcast node, and when reached, will evict using LRU policy:
 ```scala
 val conf = new Config
 conf.getMapConfig("myMap")
   .setMaxSizeConfig(PerNode(10000))
   .setEvictionPolicy(EvictionPolicy.LRU)
-  .setEvictionPercentage(25)
 ```
 #### Per partition
-This configuration will ensure a maximum of 500 entries per partition, and when reached, will evict 25% of entries using LRU eviction policy (by default Hazelcast uses 271 partitions, spread evenly among available nodes):
+This configuration will ensure a maximum of 500 entries per partition, and when reached, will evict using LRU policy (by default Hazelcast uses 271 partitions, spread evenly among available nodes):
 ```scala
 val conf = new Config
 conf.getMapConfig("myMap")
   .setMaxSizeConfig(PerPartition(500))
   .setEvictionPolicy(EvictionPolicy.LRU)
-  .setEvictionPercentage(25)
 ```
 
 Note that the entry count limits for both `PerNode` and `PerPartition` are not exact, but approximate.
@@ -33,25 +31,23 @@ Note that the entry count limits for both `PerNode` and `PerPartition` are not e
 When using memory based eviction, only in-memory format `BINARY` is supported (default).
 
 #### By map heap usage (absolute)
-This configuration will ensure that the configured map will only use, at most, 500MB of heap memory, and when reached, will evict 25% of entries using LRU eviction policy:
+This configuration will ensure that the configured map will only use, at most, 500MB of heap memory, and when reached, will evict using LRU policy:
 ```scala
 val conf = new Config
 conf.getMapConfig("myMap")
   .setInMemoryFormat(InMemoryFormat.BINARY)
   .setMaxSizeConfig(UsedHeapSize(500.megabytes))
   .setEvictionPolicy(EvictionPolicy.LRU)
-  .setEvictionPercentage(25)
 ```
 
 #### By map heap usage (relative)
-This configuration will ensure that the configured map will only use, at most, 80% of allocated heap memory, and when reached, will evict 25% of entries using LRU eviction policy:
+This configuration will ensure that the configured map will only use, at most, 80% of allocated heap memory, and when reached, will evict using LRU policy:
 ```scala
 val conf = new Config
 conf.getMapConfig("myMap")
   .setInMemoryFormat(InMemoryFormat.BINARY)
   .setMaxSizeConfig(UsedHeapPercentage(80))
   .setEvictionPolicy(EvictionPolicy.LRU)
-  .setEvictionPercentage(25)
 ```
 _NOTICE: When using heap usage as eviction trigger, remember that multiple maps are additive. So two maps using 500MB will be allowed to use 1GB combined. Same for percentage based triggering. Two maps configured for 80% heap, will be allowed to use 160% of available heap, eventually leading to OOME._
 
@@ -59,23 +55,21 @@ _NOTICE: When using heap usage as eviction trigger, remember that multiple maps 
 To avoid the additive behavior of heap usage per map, instead eviction can be based on JVM free memory. Unlike heap usage, any in-memory format will work, `BINARY` and `OBJECT`.
 
 #### By free memory (absolute)
-This configuration will ensure that eviction is triggered when then JVM reaches 400MB remaining free memory, and when reached, will evict 25% of entries using LRU eviction policy:
+This configuration will ensure that eviction is triggered when then JVM reaches 400MB remaining free memory, and when reached, will evict using LRU policy:
 ```scala
 val conf = new Config
 conf.getMapConfig("myMap")
   .setMaxSizeConfig(FreeHeapSize(400.megabytes))
   .setEvictionPolicy(EvictionPolicy.LRU)
-  .setEvictionPercentage(25)
 ```
 
 #### By free memory (relative)
-This configuration will ensure that eviction is triggered when there's 15% left of allocated JVM heap memory, and when reached, will evict 25% of entries using LRU eviction policy:
+This configuration will ensure that eviction is triggered when there's 15% left of allocated JVM heap memory, and when reached, will evict using LRU policy:
 ```scala
 val conf = new Config
 conf.getMapConfig("myMap")
   .setMaxSizeConfig(FreeHeapPercentage(15))
   .setEvictionPolicy(EvictionPolicy.LRU)
-  .setEvictionPercentage(25)
 ```
 
 ## Enterprise High Density (native) memory
